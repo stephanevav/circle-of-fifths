@@ -62,3 +62,10 @@ Le cercle met maintenant en évidence les accords diatoniques de la tonalité s�
 - Cache PWA renouvelé pour forcer la mise à jour des fichiers sur Safari.
 
 Les progressions sont des points de départ créatifs, pas des règles strictes propres à chaque genre. Les tempos sont indicatifs et peuvent être ajustés.
+
+
+## Version 2.3 — correction d'affichage
+- Sélection de l'accord courant fiabilisée dans la progression.
+- Chargement d'une progression de bibliothèque avec aperçu du premier accord.
+- Affichage des notes du clavier mieux espacé sur mobile.
+- Cache PWA renouvelé.
