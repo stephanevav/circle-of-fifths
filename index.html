@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2b1d28">
+  <meta name="description" content="Circle of Fifths : cercle des quintes, accords, gammes et progressions musicales.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>Circle of Fifths – Music Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark">♫</div><div><strong>CIRCLE OF FIFTHS</strong><small>MUSIC STUDIO</small></div></div>
+    <button id="installBtn" class="install-btn" hidden>＋ Installer</button>
+  </header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">TON OUTIL DE COMPOSITION</p><h1>Explore les accords.<br><em>Crée ta musique.</em></h1><p class="sub">Choisis une tonalité, découvre son harmonie et construis tes progressions.</p></div><div class="key-pill"><span>TONALITÉ</span><strong id="heroKey">C</strong><small id="heroMode">MAJEURE</small></div></section>
+    <nav class="tabs" aria-label="Sections"><button class="tab active" data-tab="circle">Cercle</button><button class="tab" data-tab="chords">Accords</button><button class="tab" data-tab="scales">Gammes</button><button class="tab" data-tab="builder">Progression</button></nav>
+    <section id="circlePanel" class="panel active">
+      <div class="section-head"><div><p class="eyebrow">NAVIGATION HARMONIQUE</p><h2>Cercle des quintes</h2></div><span class="hint">Touche une tonalité</span></div>
+      <div class="wheel-wrap"><svg id="wheel" viewBox="0 0 360 360" role="img" aria-label="Cercle des quintes interactif"></svg></div>
+      <div class="legend"><span><i class="dot major"></i> Tonalités majeures</span><span><i class="dot minor"></i> Relatives mineures</span></div>
+      <div class="key-info"><div><span class="eyebrow">TONALITÉ SÉLECTIONNÉE</span><h3 id="selectedKey">C majeur</h3><p id="keyDetails">Aucune altération · Relative mineure : A mineur</p></div><button class="primary" id="showChords">Voir les accords <span>→</span></button></div>
+    </section>
+    <section id="chordsPanel" class="panel">
+      <div class="section-head"><div><p class="eyebrow">HARMONISATION</p><h2>Accords de <span id="chordKeyTitle">C</span></h2></div><span class="hint">7 degrés</span></div>
+      <div id="chordGrid" class="chord-grid"></div>
+      <div class="detail-card" id="chordDetail"><div><span class="eyebrow">ACCORD SÉLECTIONNÉ</span><h3 id="detailName">C</h3><p id="detailNotes">C · E · G</p></div><div class="play-actions"><button class="sound-btn" data-instrument="piano">♫ Piano</button><button class="sound-btn" data-instrument="guitar">♬ Guitare</button></div></div>
+      <div class="keyboard-card"><div class="section-head compact"><div><p class="eyebrow">VISUALISATION</p><h3>Notes sur le clavier</h3></div><span class="hint">Octave centrale</span></div><div id="keyboard" class="keyboard"></div></div>
+    </section>
+    <section id="scalesPanel" class="panel">
+      <div class="section-head"><div><p class="eyebrow">UNIVERS DES GAMMES</p><h2>Explorer les gammes</h2></div></div>
+      <div class="field-row"><label for="scaleType">Type de gamme</label><select id="scaleType"><option value="major">Majeure</option><option value="naturalMinor">Mineure naturelle</option><option value="harmonicMinor">Mineure harmonique</option><option value="melodicMinor">Mineure mélodique</option><option value="majorPent">Pentatonique majeure</option><option value="minorPent">Pentatonique mineure</option></select></div>
+      <div class="scale-card"><span class="eyebrow">GAMME SÉLECTIONNÉE</span><h3 id="scaleTitle">C majeure</h3><div id="scaleNotes" class="note-chips"></div><p id="scaleFormula" class="formula">T · T · ½T · T · T · T · ½T</p><button class="primary" id="playScale">▶ Écouter la gamme</button></div>
+    </section>
+    <section id="builderPanel" class="panel">
+      <div class="section-head"><div><p class="eyebrow">COMPOSITION</p><h2>Ma progression</h2></div><button class="text-btn" id="clearProgression">Effacer</button></div>
+      <p class="sub">Ajoute les accords de ta tonalité, puis écoute la suite complète.</p>
+      <div id="progression" class="progression"><p class="empty">Ta progression apparaîtra ici.</p></div>
+      <div class="builder-actions"><button class="primary" id="playProgression">▶ Écouter la progression</button><div class="sound-select"><label for="builderInstrument">Son</label><select id="builderInstrument"><option value="piano">Piano</option><option value="guitar">Guitare</option></select></div></div>
+      <h3 class="suggest-title">Ajouter un accord</h3><div id="builderChords" class="builder-chords"></div>
+      <div class="export-row"><button class="secondary" id="copyProgression">Copier les accords</button><span id="copyStatus" aria-live="polite"></span></div>
+    </section>
+    <footer><span> CIRCLE OF FIFTHS · MUSIC STUDIO</span><span>Conçu pour iPhone & iPad</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
