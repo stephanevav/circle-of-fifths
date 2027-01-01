@@ -16,10 +16,18 @@
   function chordNotes(ch){const r=keyIndex[ch.root]??0;const third=ch.suffix==='Maj'?4:3;const fifth=ch.suffix==='dim'?6:7;return [noteName(r),noteName(r+third),noteName(r+fifth)]}
   function chordLabel(ch){return ch.root+(ch.suffix==='Maj'?'':ch.suffix==='dim'?'°': 'm')}
   function renderWheel(){const svg=$('wheel');svg.innerHTML='';const ns='http://www.w3.org/2000/svg';const make=(tag,attrs,text)=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(text)e.textContent=text;svg.appendChild(e);return e};
+    // Highlight the diatonic chords belonging to the selected major key.
+    const diatonic=getChords();
+    const qualityByPitch=new Map(diatonic.map(ch=>[keyIndex[ch.root]??0,ch.suffix]));
     const cx=180,cy=180;for(let i=0;i<12;i++){const start=(-105+i*30)*Math.PI/180,end=(-75+i*30)*Math.PI/180;const path=(r1,r2)=>{const p=(r,a)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)];const a=p(r2,start),b=p(r2,end),c=p(r1,end),d=p(r1,start);return `M${a[0]} ${a[1]} A${r2} ${r2} 0 0 1 ${b[0]} ${b[1]} L${c[0]} ${c[1]} A${r1} ${r1} 0 0 0 ${d[0]} ${d[1]} Z`};
-      const major=names[i],minor=circleMinor[i];const isSel=selected===major;make('path',{d:path(91,157),class:'wheel-segment '+(isSel?'selected':''),fill:isSel?'#ff7138':'#4a3542',tabindex:'0','data-key':major,role:'button','aria-label':major+' majeur'}).addEventListener('click',()=>selectKey(major));
-      const mid=(start+end)/2;const p1=[cx+125*Math.cos(mid),cy+125*Math.sin(mid)];make('text',{x:p1[0],y:p1[1],class:'wheel-label'},major);
-      const p2=[cx+76*Math.cos(mid),cy+76*Math.sin(mid)];make('text',{x:p2[0],y:p2[1],class:'wheel-label minor'},minor+'m');
+      const major=names[i],minor=circleMinor[i];const isSel=selected===major;const majorQuality=qualityByPitch.get(keyIndex[major]??0);const majorUsable=majorQuality==='Maj';
+      const minorQuality=qualityByPitch.get(keyIndex[minor]??0);const minorUsable=minorQuality==='m'||minorQuality==='dim';
+      const majorClass='wheel-segment major-segment'+(majorUsable?' usable-major':'')+(isSel?' selected':'');
+      make('path',{d:path(91,157),class:majorClass,fill:isSel?'#ff7138':majorUsable?'#a94b2c':'#4a3542',tabindex:'0','data-key':major,role:'button','aria-label':major+' majeur'+(majorUsable?', accord utilisable dans '+selected:'')}).addEventListener('click',()=>selectKey(major));
+      const mid=(start+end)/2;const p1=[cx+125*Math.cos(mid),cy+125*Math.sin(mid)];make('text',{x:p1[0],y:p1[1],class:'wheel-label'+(majorUsable?' usable-label':'')},major);
+      const p2=[cx+76*Math.cos(mid),cy+76*Math.sin(mid)];const minorSuffix=minorQuality==='dim'?'°':'m';const minorClass='wheel-segment minor-segment'+(minorUsable?' usable-minor':'');
+      make('path',{d:path(57,91),class:minorClass,fill:minorUsable?(minorQuality==='dim'?'#9b6b27':'#80513f'):'#3b2b36','aria-label':minor+minorSuffix+(minorUsable?', accord utilisable dans '+selected:'')});
+      make('text',{x:p2[0],y:p2[1],class:'wheel-label minor'+(minorUsable?' usable-label':'')},minor+minorSuffix);
     }
     make('circle',{cx,cy,r:57,class:'wheel-center'});make('text',{x:cx,y:166,class:'wheel-center-top'},'TONALITÉ');make('text',{x:cx,y:204,class:'wheel-center-key'},selected);
   }

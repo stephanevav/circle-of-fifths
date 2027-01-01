@@ -28,3 +28,6 @@
 .instrument-svg.chord-svg .fret-label{font-size:11px}
 .instrument-svg.chord-svg .string-label-svg{font-size:13px}
 @media(max-width:600px){.instrument-svg.chord-svg{max-width:100%;min-width:280px}.instrument-svg.chord-svg .finger-dot{r:11px}}
+
+/* Circle of fifths: diatonic chord highlighting */
+.wheel-segment.usable-major{stroke:#ffb18e;stroke-width:2.2}.wheel-segment.usable-minor{stroke:#eabf8d;stroke-width:2}.wheel-label.usable-label{fill:#fff4e8;font-weight:900}.wheel-label.minor.usable-label{fill:#ffd0ad;font-weight:900}.wheel-segment.selected.usable-major{fill:#ff7138!important;stroke:#ffe0cc;stroke-width:3}

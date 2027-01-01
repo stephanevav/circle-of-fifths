@@ -31,3 +31,7 @@ Les sons sont des timbres synthétiques générés par Web Audio, pas des enregi
 - Diagrammes d'accords ukulélé (G-C-E-A).
 - Manche de basse 4 cordes (E-A-D-G) avec fondamentales et autres notes d'accord jusqu'à la 12e case.
 - Les sélecteurs d'accords suivent la tonalité choisie dans le cercle.
+
+
+## Version 1.4 – Surlignage harmonique
+Le cercle met maintenant en évidence les accords diatoniques de la tonalité sélectionnée : accords majeurs sur l'anneau extérieur, accords mineurs et diminué sur l'anneau intérieur.
