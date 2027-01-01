@@ -19,3 +19,12 @@
 .instrument-svg .note-label-svg{fill:#241821;font-size:10px;text-anchor:middle;font-weight:900}
 .bass-fretboard{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
 .bass-svg{min-width:620px}
+
+/* v1.3 : grilles d'accords conventionnelles, cordes verticales */
+.instrument-svg.chord-svg{max-width:520px;max-height:430px}
+.instrument-svg .nut-line{stroke:#f6f0e9;stroke-width:5;stroke-linecap:round}
+.instrument-svg.chord-svg .fret-line{stroke:#b99eaa;stroke-width:2}
+.instrument-svg.chord-svg .string-line{stroke:#e1cbd6;stroke-width:2.5;opacity:.95}
+.instrument-svg.chord-svg .fret-label{font-size:11px}
+.instrument-svg.chord-svg .string-label-svg{font-size:13px}
+@media(max-width:600px){.instrument-svg.chord-svg{max-width:100%;min-width:280px}.instrument-svg.chord-svg .finger-dot{r:11px}}

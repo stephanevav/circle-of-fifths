@@ -43,22 +43,33 @@
     tuning.forEach(open=>{let found=-1;for(let fret=0;fret<=maxFret;fret++){if(pcs.includes((open+fret)%12)){found=fret;break}}result.push(found)});return result;
   }
   function drawChordDiagram(target,tuning,notes){
+    // Convention standard des grilles d'accords : cordes verticales,
+    // frettes horizontales. Les pastilles sont centrées sur les cordes.
     const positions=chordPosition(tuning,notes,5),strings=tuning.length,frets=5;
-    const left=42,right=24,top=34,bottom=18,width=420,height=top+strings*54+bottom;
-    const boardW=width-left-right,cellW=boardW/frets,rowH=54;
-    let svg=`<svg class="instrument-svg chord-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Diagramme d'accord ${strings} cordes">`;
-    for(let f=0;f<=frets;f++){
-      const x=left+f*cellW;
-      svg+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${top+strings*rowH}" class="fret-line"/>`;
-      if(f<frets)svg+=`<text x="${x+cellW/2}" y="20" class="fret-label">${f+1}</text>`;
+    const left=48,right=24,top=46,bottom=28,width=420,height=top+frets*58+bottom;
+    const boardW=width-left-right,cellW=boardW/(strings-1),rowH=58;
+    let svg=`<svg class="instrument-svg chord-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Diagramme d'accord ${strings} cordes, cordes verticales et frettes horizontales">`;
+    // Repères de frettes et barre de sillet.
+    svg+=`<line x1="${left}" y1="${top}" x2="${left+boardW}" y2="${top}" class="nut-line"/>`;
+    for(let f=1;f<=frets;f++){
+      const y=top+f*rowH;
+      svg+=`<line x1="${left}" y1="${y}" x2="${left+boardW}" y2="${y}" class="fret-line"/>`;
+      svg+=`<text x="${left-22}" y="${top+(f-.5)*rowH+4}" class="fret-label">${f}</text>`;
     }
+    // Cordes verticales : du grave vers l'aigu.
     for(let i=0;i<strings;i++){
-      const y=top+i*rowH+rowH/2;
-      svg+=`<text x="18" y="${y+4}" class="string-label-svg">${noteName(tuning[i]%12)}</text><line x1="${left}" y1="${y}" x2="${left+boardW}" y2="${y}" class="string-line"/>`;
+      const x=left+i*cellW;
+      svg+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${top+frets*rowH}" class="string-line"/>`;
+      svg+=`<text x="${x}" y="25" class="string-label-svg">${noteName(tuning[i]%12)}</text>`;
       const fret=positions[i];
-      if(fret===0)svg+=`<circle cx="${left-18}" cy="${y}" r="10" class="open-dot"/>`;
-      else if(fret>0)svg+=`<circle cx="${left+(fret-.5)*cellW}" cy="${y}" r="13" class="finger-dot"/>`;
-      else svg+=`<text x="${left-18}" y="${y+5}" class="muted-mark">×</text>`;
+      if(fret===0){
+        svg+=`<circle cx="${x}" cy="${top-20}" r="9" class="open-dot"/>`;
+      }else if(fret>0){
+        const y=top+(fret-.5)*rowH;
+        svg+=`<circle cx="${x}" cy="${y}" r="13" class="finger-dot"/>`;
+      }else{
+        svg+=`<text x="${x}" y="${top-14}" class="muted-mark">×</text>`;
+      }
     }
     svg+='</svg>';
     const summary=`<div class="position-summary">${positions.map(f=>`<span>${f<0?'×':f===0?'0':f}</span>`).join('')}</div>`;
