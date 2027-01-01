@@ -17,7 +17,7 @@
   </header>
   <main>
     <section class="hero"><div><p class="eyebrow">TON OUTIL DE COMPOSITION</p><h1>Explore les accords.<br><em>Crée ta musique.</em></h1><p class="sub">Choisis une tonalité, découvre son harmonie et construis tes progressions.</p></div><div class="key-pill"><span>TONALITÉ</span><strong id="heroKey">C</strong><small id="heroMode">MAJEURE</small></div></section>
-    <nav class="tabs" aria-label="Sections"><button class="tab active" data-tab="circle">Cercle</button><button class="tab" data-tab="chords">Accords</button><button class="tab" data-tab="scales">Gammes</button><button class="tab" data-tab="builder">Progression</button></nav>
+    <nav class="tabs" aria-label="Sections"><button class="tab active" data-tab="circle">Cercle</button><button class="tab" data-tab="chords">Accords</button><button class="tab" data-tab="scales">Gammes</button><button class="tab" data-tab="builder">Progression</button><button class="tab" data-tab="guitar">Guitare</button><button class="tab" data-tab="ukulele">Ukulélé</button><button class="tab" data-tab="bass">Basse</button></nav>
     <section id="circlePanel" class="panel active">
       <div class="section-head"><div><p class="eyebrow">NAVIGATION HARMONIQUE</p><h2>Cercle des quintes</h2></div><span class="hint">Touche une tonalité</span></div>
       <div class="wheel-wrap"><svg id="wheel" viewBox="0 0 360 360" role="img" aria-label="Cercle des quintes interactif"></svg></div>
@@ -42,6 +42,27 @@
       <div class="builder-actions"><button class="primary" id="playProgression">▶ Écouter la progression</button><div class="sound-select"><label for="builderInstrument">Son</label><select id="builderInstrument"><option value="piano">Piano</option><option value="guitar">Guitare</option></select></div></div>
       <h3 class="suggest-title">Ajouter un accord</h3><div id="builderChords" class="builder-chords"></div>
       <div class="export-row"><button class="secondary" id="copyProgression">Copier les accords</button><span id="copyStatus" aria-live="polite"></span></div>
+    </section>
+    <section id="guitarPanel" class="panel instrument-panel">
+      <div class="section-head"><div><p class="eyebrow">VISUALISATION DES POSITIONS</p><h2>Accords guitare</h2></div><span class="hint">Accordage standard E A D G B E</span></div>
+      <p class="sub">Choisis un accord de la tonalité. Le diagramme affiche les cordes, les frettes et les notes à jouer.</p>
+      <div class="instrument-controls"><label for="guitarChord">Accord</label><select id="guitarChord"></select><button class="sound-btn" id="playGuitarChord">♫ Écouter</button></div>
+      <div class="fretboard-card"><div class="fretboard-title"><h3 id="guitarChordName">C</h3><span id="guitarChordNotes"></span></div><div id="guitarDiagram" class="chord-diagram"></div><p class="diagram-legend">● Doigt / note · 0 = corde à vide · × = corde non jouée</p></div>
+      <div class="instrument-tip">Astuce : commence par les accords ouverts. Ils sont pratiques pour accompagner le zouk, le séga et la kompa.</div>
+    </section>
+    <section id="ukulelePanel" class="panel instrument-panel">
+      <div class="section-head"><div><p class="eyebrow">VISUALISATION DES POSITIONS</p><h2>Accords ukulélé</h2></div><span class="hint">Accordage standard G C E A</span></div>
+      <p class="sub">Retrouve les positions d'accords sur les quatre cordes du ukulélé.</p>
+      <div class="instrument-controls"><label for="ukuleleChord">Accord</label><select id="ukuleleChord"></select><button class="sound-btn" id="playUkuleleChord">♫ Écouter</button></div>
+      <div class="fretboard-card"><div class="fretboard-title"><h3 id="ukuleleChordName">C</h3><span id="ukuleleChordNotes"></span></div><div id="ukuleleDiagram" class="chord-diagram ukulele-diagram"></div><p class="diagram-legend">● Doigt / note · 0 = corde à vide · × = corde non jouée</p></div>
+      <div class="instrument-tip">Le ukulélé est affiché avec son accordage courant G–C–E–A (sol–do–mi–la).</div>
+    </section>
+    <section id="bassPanel" class="panel instrument-panel">
+      <div class="section-head"><div><p class="eyebrow">REPÈRES SUR LE MANCHE</p><h2>Basse 4 cordes</h2></div><span class="hint">Accordage E A D G</span></div>
+      <p class="sub">Visualise les notes de l'accord sélectionné sur les quatre cordes et les douze premières cases.</p>
+      <div class="instrument-controls"><label for="bassChord">Accord</label><select id="bassChord"></select><button class="sound-btn" id="playBassChord">♫ Écouter</button></div>
+      <div class="fretboard-card"><div class="fretboard-title"><h3 id="bassChordName">C</h3><span id="bassChordNotes"></span></div><div id="bassFretboard" class="bass-fretboard"></div><div class="bass-legend"><span><i class="bass-dot root"></i> Fondamentale</span><span><i class="bass-dot chordtone"></i> Autres notes de l'accord</span></div></div>
+      <div class="instrument-tip">Pour construire une ligne de basse, commence par jouer la fondamentale sur les temps forts, puis utilise la quinte et la tierce pour relier les accords.</div>
     </section>
     <footer><span> CIRCLE OF FIFTHS · MUSIC STUDIO</span><span>Conçu pour iPhone & iPad</span></footer>
   </main>

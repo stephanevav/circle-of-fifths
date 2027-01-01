@@ -25,3 +25,9 @@ Le fichier JavaScript a été vérifié avec `node --check` et le manifeste PWA 
 
 ## Limites de cette version
 Les sons sont des timbres synthétiques générés par Web Audio, pas des enregistrements réalistes de piano ou de guitare. Les noms de notes sont affichés en notation à dièses pour certaines tonalités enharmoniques. L'export MIDI n'est pas encore inclus.
+
+## Sections instruments (v1.1)
+- Diagrammes d'accords guitare (accordage E-A-D-G-B-E).
+- Diagrammes d'accords ukulélé (G-C-E-A).
+- Manche de basse 4 cordes (E-A-D-G) avec fondamentales et autres notes d'accord jusqu'à la 12e case.
+- Les sélecteurs d'accords suivent la tonalité choisie dans le cercle.

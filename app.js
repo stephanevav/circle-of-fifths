@@ -23,7 +23,7 @@
     }
     make('circle',{cx,cy,r:57,class:'wheel-center'});make('text',{x:cx,y:166,class:'wheel-center-top'},'TONALITÉ');make('text',{x:cx,y:204,class:'wheel-center-key'},selected);
   }
-  function selectKey(key){selected=key;selectedChord=0;renderWheel();$('heroKey').textContent=key;$('selectedKey').textContent=key+' majeur';const order=names.indexOf(key);$('keyDetails').textContent=`${order===0?'Aucune altération':`${Math.abs(order<=6?order:order-12)} altération(s)`} · Relative mineure : ${circleMinor[order]} mineur`;$('chordKeyTitle').textContent=key;renderChords();renderScale();renderBuilder();}
+  function selectKey(key){selected=key;selectedChord=0;renderWheel();$('heroKey').textContent=key;$('selectedKey').textContent=key+' majeur';const order=names.indexOf(key);$('keyDetails').textContent=`${order===0?'Aucune altération':`${Math.abs(order<=6?order:order-12)} altération(s)`} · Relative mineure : ${circleMinor[order]} mineur`;$('chordKeyTitle').textContent=key;renderChords();renderScale();renderBuilder();if($('guitarChord'))refreshInstrumentViews();}
   function renderChords(){const chords=getChords();$('chordGrid').innerHTML='';chords.forEach((ch,i)=>{const b=document.createElement('button');b.className='chord-tile'+(i===selectedChord?' active':'');b.innerHTML=`<strong>${chordLabel(ch)}</strong><small>${ch.roman} · ${ch.suffix==='Maj'?'Majeur':ch.suffix==='dim'?'Diminué':'Mineur'}</small>`;b.onclick=()=>{selectedChord=i;renderChords();showChord(ch)};$('chordGrid').appendChild(b)});showChord(chords[selectedChord]);renderKeyboard(chordNotes(chords[selectedChord]));}
   function showChord(ch){$('detailName').textContent=chordLabel(ch);$('detailNotes').textContent=chordNotes(ch).join(' · ');renderKeyboard(chordNotes(ch));}
   function renderKeyboard(marked){const kb=$('keyboard');kb.innerHTML='';const white=['C','D','E','F','G','A','B'];const black=[['C♯',.72],['D♯',1.72],['F♯',3.72],['G♯',4.72],['A♯',5.72]];white.forEach(n=>{const el=document.createElement('div');el.className='white-key'+(marked.includes(n)?' marked':'');el.innerHTML=`<span>${n}</span>`;el.onclick=()=>playNote(keyIndex[n]+60,'piano');kb.appendChild(el)});black.forEach(([n,pos])=>{const el=document.createElement('div');el.className='black-key'+(marked.includes(n)?' marked':'');el.style.left=(pos/7*100)+'%';el.onclick=()=>playNote((keyIndex[n]??0)+60,'piano');kb.appendChild(el)});}
@@ -34,10 +34,33 @@
   function audio(){if(!audioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){alert('La lecture audio n’est pas prise en charge par ce navigateur.');return null}audioCtx=new AC()}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx}
   function playNote(midi,instrument='piano',when=0){const ctx=audio();if(!ctx)return;const t=ctx.currentTime+when,f=440*Math.pow(2,(midi-69)/12),gain=ctx.createGain();gain.connect(ctx.destination);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(instrument==='guitar'?.24:.16,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+(instrument==='guitar'?1.5:2.1));if(instrument==='guitar'){const osc=ctx.createOscillator();osc.type='triangle';osc.frequency.setValueAtTime(f,t);osc.frequency.exponentialRampToValueAtTime(f*.995,t+.12);osc.connect(gain);osc.start(t);osc.stop(t+1.6);const overtone=ctx.createOscillator(),g2=ctx.createGain();g2.gain.value=.18;g2.connect(gain);overtone.type='sine';overtone.frequency.value=f*2.01;overtone.connect(g2);overtone.start(t);overtone.stop(t+.7)}else{[1,2,3].forEach((ratio,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=i===0?'triangle':'sine';o.frequency.value=f*ratio;g.gain.value=[1,.25,.08][i];o.connect(g);g.connect(gain);o.start(t);o.stop(t+2.2)})}}
   function playChord(ch,instrument='piano',offset=0){chordNotes(ch).forEach((n,i)=>playNote((keyIndex[n]??0)+60,instrument,offset+i*.018))}
+
+  // Instrument views: standard guitar (E A D G B E), ukulele (G C E A), bass (E A D G).
+  const guitarTuning=[40,45,50,55,59,64], ukeTuning=[67,60,64,69], bassTuning=[28,33,38,43];
+  function instrumentChordOptions(id){const sel=$(id);sel.innerHTML='';getChords().forEach((ch,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=chordLabel(ch)+' · '+ch.roman;sel.appendChild(o)});sel.value=String(selectedChord)}
+  function chordPosition(tuning,notes,maxFret=5){
+    const pcs=notes.map(n=>keyIndex[n]??0);const result=[];
+    tuning.forEach(open=>{let found=-1;for(let fret=0;fret<=maxFret;fret++){if(pcs.includes((open+fret)%12)){found=fret;break}}result.push(found)});return result;
+  }
+  function drawChordDiagram(target,tuning,notes){
+    const pos=chordPosition(tuning,notes,5),strings=tuning.length,frets=5;let html=`<div class="diagram-grid" style="--strings:${strings};--frets:${frets}"><div class="diagram-row diagram-header"><span></span>${Array.from({length:frets},(_,i)=>`<span>${i+1}</span>`).join('')}</div>`;
+    for(let s=0;s<strings;s++){html+=`<div class="diagram-row"><span class="string-label">${noteName(tuning[s]%12)}</span>`;for(let f=1;f<=frets;f++)html+=`<span class="diagram-cell ${pos[s]===f?'chosen':''}">${pos[s]===f?'<i></i>':''}</span>`;html+='</div>'}
+    html+='</div><div class="position-summary">'+pos.map(f=>`<span>${f<0?'×':f===0?'0':f}</span>`).join('')+'</div>';$(target).innerHTML=html;
+  }
+  function renderInstrumentChord(kind){const idx=Number($(kind+'Chord').value||0),ch=getChords()[idx],notes=chordNotes(ch),label=chordLabel(ch);$(kind+'ChordName').textContent=label;$(kind+'ChordNotes').textContent=notes.join(' · ');
+    if(kind==='guitar')drawChordDiagram('guitarDiagram',guitarTuning,notes);
+    if(kind==='ukulele')drawChordDiagram('ukuleleDiagram',ukeTuning,notes);
+    if(kind==='bass')drawBass(notes);
+  }
+  function drawBass(notes){const target=$('bassFretboard'),pcs=notes.map(n=>keyIndex[n]??0),strings=['G','D','A','E'];let html='<div class="bass-board"><div class="bass-head"></div>';for(let fret=0;fret<=12;fret++)html+=`<div class="bass-fret-label">${fret}</div>`;strings.forEach((name,row)=>{const open=bassTuning[3-row];html+=`<div class="bass-string-name">${name}</div>`;for(let fret=0;fret<=12;fret++){const pc=(open+fret)%12,hit=pcs.includes(pc),root=pc===(keyIndex[notes[0]]??0);html+=`<div class="bass-cell">${hit?`<span class="bass-note ${root?'root':''}">${noteName(pc)}</span>`:''}</div>`}});html+='</div>';target.innerHTML=html;}
+  function refreshInstrumentViews(){['guitar','ukulele','bass'].forEach(kind=>{instrumentChordOptions(kind+'Chord');renderInstrumentChord(kind)})}
+
   function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab+'Panel'));if(tab==='chords')renderChords()}
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('showChords').onclick=()=>switchTab('chords');$('scaleType').onchange=renderScale;
   document.querySelectorAll('.sound-btn').forEach(b=>b.onclick=()=>playChord(getChords()[selectedChord],b.dataset.instrument));$('playScale').onclick=()=>{const def=scaleDefs[$('scaleType').value];def.steps.forEach((s,i)=>playNote((keyIndex[selected]??0)+60+s,'piano',i*.32))};$('clearProgression').onclick=()=>{progression=[];renderProgression()};$('playProgression').onclick=()=>{const instrument=$('builderInstrument').value;progression.forEach((ch,i)=>playChord(ch,instrument,i*1.05))};$('copyProgression').onclick=async()=>{const txt=progression.map(chordLabel).join(' – ');if(!txt)return;$('copyStatus').textContent='';try{await navigator.clipboard.writeText(txt);$('copyStatus').textContent='Accords copiés !'}catch(e){$('copyStatus').textContent=txt}};
   window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;$('installBtn').hidden=false});$('installBtn').onclick=async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$('installBtn').hidden=true}};
   if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-  renderWheel();selectKey('C');
+  ['guitar','ukulele','bass'].forEach(kind=>{$(kind+'Chord').onchange=()=>renderInstrumentChord(kind);$('play'+kind[0].toUpperCase()+kind.slice(1)+'Chord').onclick=()=>playChord(getChords()[Number($(kind+'Chord').value||0)],kind==='ukulele'?'guitar':kind==='bass'?'piano':'guitar')});
+  const originalSelectKey=selectKey;
+  renderWheel();selectKey('C');refreshInstrumentViews();
 })();
