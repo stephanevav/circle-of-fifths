@@ -116,6 +116,38 @@
   }
   function refreshInstrumentViews(){['guitar','ukulele','bass'].forEach(kind=>{instrumentChordOptions(kind+'Chord');renderInstrumentChord(kind)})}
 
+  const styleProgressions=[
+    {style:'zouk',name:'Zouk love',pattern:'vi – IV – I – V',degrees:[5,3,0,4],qualities:['m7','maj7','maj7','7'],bpm:92,feel:'Doux et romantique',description:'Une boucle chantante pour une ambiance zouk love.'},
+    {style:'zouk',name:'Zouk moderne',pattern:'I – V – vi – IV',degrees:[0,4,5,3],qualities:['maj7','7','m7','maj7'],bpm:100,feel:'Pop et mélodique',description:'Une base moderne, facile à enrichir avec des extensions.'},
+    {style:'zouk',name:'Zouk sensuel',pattern:'ii – V – I – vi',degrees:[1,4,0,5],qualities:['m7','7','maj7','m7'],bpm:96,feel:'Rond et chaleureux',description:'Une cadence fluide avec une belle résolution.'},
+    {style:'sega',name:'Séga entraînant',pattern:'I – IV – V – I',degrees:[0,3,4,0],qualities:['maj7','maj7','7','maj7'],bpm:116,feel:'Dansant',description:'Une structure simple pour porter le rythme et la mélodie.'},
+    {style:'sega',name:'Séga créole',pattern:'I – vi – IV – V',degrees:[0,5,3,4],qualities:['maj7','m7','maj7','7'],bpm:112,feel:'Chaleureux',description:'Une boucle accessible pour guitare, basse et voix.'},
+    {style:'sega',name:'Séga mélodique',pattern:'vi – ii – V – I',degrees:[5,1,4,0],qualities:['m7','m7','7','maj7'],bpm:108,feel:'Mélodique',description:'Une progression qui prépare une résolution claire.'},
+    {style:'kompa',name:'Kompa classique',pattern:'I – vi – ii – V',degrees:[0,5,1,4],qualities:['maj7','m7','m7','7'],bpm:96,feel:'Souple et régulier',description:'Une boucle cyclique idéale pour installer le groove.'},
+    {style:'kompa',name:'Kompa love',pattern:'IV – V – iii – vi',degrees:[3,4,2,5],qualities:['maj7','7','m7','m7'],bpm:98,feel:'Romantique',description:'Une couleur douce avec une tension avant le retour.'},
+    {style:'kompa',name:'Kompa moderne',pattern:'vi – V – IV – V',degrees:[5,4,3,4],qualities:['m7','7','maj7','7'],bpm:102,feel:'Groove appuyé',description:'Une boucle répétitive qui laisse de la place à la basse.'},
+    {style:'afrobeat',name:'Afrobeat doux',pattern:'vi – IV – I – V',degrees:[5,3,0,4],qualities:['m7','maj7','maj7','7'],bpm:104,feel:'Chaud et dansant',description:'Une boucle très pratique pour travailler les mélodies.'},
+    {style:'afrobeat',name:'Afro-pop',pattern:'I – V – vi – IV',degrees:[0,4,5,3],qualities:['maj7','7','m7','maj7'],bpm:108,feel:'Accrocheur',description:'Une progression pop efficace sur un rythme afro.'},
+    {style:'afrobeat',name:'Afrobeat hypnotique',pattern:'vi – IV – I – V',degrees:[5,3,0,4],qualities:['m7','maj7','maj7','7'],bpm:100,feel:'Hypnotique',description:'Une couleur mineure suggérée, à adapter selon la tonalité.'},
+    {style:'modern',name:'Pop moderne',pattern:'I – V – vi – IV',degrees:[0,4,5,3],qualities:['maj7','7','m7','maj7'],bpm:104,feel:'Universel',description:'Une base claire pour couplet, refrain ou topline.'},
+    {style:'modern',name:'R&B / neo-soul',pattern:'ii – V – I – vi',degrees:[1,4,0,5],qualities:['m7','9','maj7','m7'],bpm:84,feel:'Accords enrichis',description:'Des couleurs septièmes et neuvièmes pour une harmonie riche.'},
+    {style:'modern',name:'Ballade actuelle',pattern:'I – iii – IV – iv',degrees:[0,2,3,3],qualities:['maj7','m7','maj7','m7'],bpm:76,feel:'Émotionnel',description:'Le dernier accord mineur apporte une touche mélancolique.'}
+  ];
+  // Valeur de tempo dédiée au kompa classique.
+  styleProgressions[6].bpm=96;
+  const styleNames={zouk:'Zouk',sega:'Séga',kompa:'Kompa',afrobeat:'Afrobeat',modern:'Musique moderne'};
+  function renderStyleLibrary(filter='all'){
+    const grid=$('styleLibraryGrid');if(!grid)return;grid.innerHTML='';
+    styleProgressions.forEach((item,index)=>{if(filter!=='all'&&item.style!==filter)return;
+      const button=document.createElement('button');button.type='button';button.className='style-progression-card';
+      const chordText=item.degrees.map((degree,i)=>{const ch=getChords()[degree];return ch?ch.root+(item.qualities[i]==='m7'?'m7':item.qualities[i]==='maj7'?'maj7':item.qualities[i]==='7'?'7':item.qualities[i]==='9'?'9':''):''}).join(' · ');
+      button.innerHTML=`<span class="style-meta">${styleNames[item.style]} · ${item.bpm} BPM</span><strong>${item.name}</strong><span class="style-chords">${chordText}</span><small>${item.pattern} · ${item.feel}</small><small>${item.description}</small><span class="load-label">Charger dans le studio →</span>`;
+      button.onclick=()=>{const diatonic=getChords();progression=item.degrees.map((degree,i)=>({...diatonic[degree],quality:item.qualities[i],inversion:0}));studioSelectedIndex=0;$('studioBpm').value=item.bpm;$('studioBeats').value='4';$('chordQuality').value='triad';$('chordInversion').value='0';renderProgression();$('copyStatus').textContent=`Progression « ${item.name} » chargée en ${selected} majeur.`;};
+      grid.appendChild(button);
+    });
+  }
+  $('styleFilters').querySelectorAll('button').forEach(button=>button.onclick=()=>{$('styleFilters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button));renderStyleLibrary(button.dataset.style)});
+
   function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab+'Panel'));if(tab==='chords')renderChords()}
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('showChords').onclick=()=>switchTab('chords');$('scaleType').onchange=renderScale;
   document.querySelectorAll('.studio-instrument-tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.studio-instrument-tabs button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.studio-preview-pane').forEach(x=>x.classList.remove('active'));$('studio'+b.dataset.preview[0].toUpperCase()+b.dataset.preview.slice(1)+'Preview').classList.add('active')});
@@ -138,5 +170,5 @@
   if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
   ['guitar','ukulele','bass'].forEach(kind=>{$(kind+'Chord').onchange=()=>renderInstrumentChord(kind);$('play'+kind[0].toUpperCase()+kind.slice(1)+'Chord').onclick=()=>playChord(getChords()[Number($(kind+'Chord').value||0)],kind==='ukulele'?'guitar':kind==='bass'?'piano':'guitar')});
   const originalSelectKey=selectKey;
-  renderWheel();selectKey('C');refreshInstrumentViews();
+  renderWheel();selectKey('C');renderStyleLibrary();refreshInstrumentViews();
 })();

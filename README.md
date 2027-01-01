@@ -52,3 +52,13 @@ Le cercle met maintenant en évidence les accords diatoniques de la tonalité s�
 - Diagrammes de repérage des notes sur guitare et ukulélé.
 - Mesures numérotées et mise en évidence de l'accord sélectionné.
 - Les fonctionnalités précédentes (cercle, gammes, accords, instruments, lecture et export MIDI) sont conservées.
+
+
+## Version 2.2 – Bibliothèque de progressions par style
+- Bibliothèque intégrée au Studio avec filtres Zouk, Séga, Kompa, Afrobeat et Musique moderne.
+- 15 idées de progressions avec degrés, tempo indicatif, ambiance et description.
+- Chargement direct dans le Studio : les accords sont transposés selon la tonalité sélectionnée, avec leurs couleurs harmoniques.
+- La progression chargée reste modifiable, écoutable et exportable en MIDI.
+- Cache PWA renouvelé pour forcer la mise à jour des fichiers sur Safari.
+
+Les progressions sont des points de départ créatifs, pas des règles strictes propres à chaque genre. Les tempos sont indicatifs et peuvent être ajustés.
