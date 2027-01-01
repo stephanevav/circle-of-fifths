@@ -69,3 +69,11 @@ Les progressions sont des points de départ créatifs, pas des règles strictes 
 - Chargement d'une progression de bibliothèque avec aperçu du premier accord.
 - Affichage des notes du clavier mieux espacé sur mobile.
 - Cache PWA renouvelé.
+
+
+## Version 2.4 – Bibliothèque de progressions corrigée
+- Filtres de styles gérés par délégation d’événements.
+- Cartes de progression cliquables avec chargement explicite dans le Studio.
+- Accords de prévisualisation recalculés selon la tonalité sélectionnée.
+- Confirmation du nom et des accords chargés.
+- Cache du service worker renouvelé.

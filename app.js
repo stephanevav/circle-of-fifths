@@ -35,7 +35,7 @@
     }
     make('circle',{cx,cy,r:57,class:'wheel-center'});make('text',{x:cx,y:166,class:'wheel-center-top'},'TONALITÉ');make('text',{x:cx,y:204,class:'wheel-center-key'},selected);
   }
-  function selectKey(key){selected=key;selectedChord=0;renderWheel();$('heroKey').textContent=key;$('selectedKey').textContent=key+' majeur';const order=names.indexOf(key);$('keyDetails').textContent=`${order===0?'Aucune altération':`${Math.abs(order<=6?order:order-12)} altération(s)`} · Relative mineure : ${circleMinor[order]} mineur`;$('chordKeyTitle').textContent=key;renderChords();renderScale();renderBuilder();if($('guitarChord'))refreshInstrumentViews();}
+  function selectKey(key){selected=key;selectedChord=0;renderWheel();$('heroKey').textContent=key;$('selectedKey').textContent=key+' majeur';const order=names.indexOf(key);$('keyDetails').textContent=`${order===0?'Aucune altération':`${Math.abs(order<=6?order:order-12)} altération(s)`} · Relative mineure : ${circleMinor[order]} mineur`;$('chordKeyTitle').textContent=key;renderChords();renderScale();renderBuilder();renderStyleLibrary();if($('guitarChord'))refreshInstrumentViews();}
   function renderChords(){const chords=getChords();$('chordGrid').innerHTML='';chords.forEach((ch,i)=>{const b=document.createElement('button');b.className='chord-tile'+(i===selectedChord?' active':'');b.innerHTML=`<strong>${chordLabel(ch)}</strong><small>${ch.roman} · ${ch.suffix==='Maj'?'Majeur':ch.suffix==='dim'?'Diminué':'Mineur'}</small>`;b.onclick=()=>{selectedChord=i;renderChords();showChord(ch)};$('chordGrid').appendChild(b)});showChord(chords[selectedChord]);renderKeyboard(chordNotes(chords[selectedChord]));}
   function showChord(ch){$('detailName').textContent=chordLabel(ch);$('detailNotes').textContent=chordNotes(ch).join(' · ');renderKeyboard(chordNotes(ch));}
   function renderKeyboard(marked){const kb=$('keyboard');kb.innerHTML='';const white=['C','D','E','F','G','A','B'];const black=[['C♯',.72],['D♯',1.72],['F♯',3.72],['G♯',4.72],['A♯',5.72]];white.forEach(n=>{const el=document.createElement('div');el.className='white-key'+(marked.includes(n)?' marked':'');el.innerHTML=`<span>${n}</span>`;el.onclick=()=>playNote(keyIndex[n]+60,'piano');kb.appendChild(el)});black.forEach(([n,pos])=>{const el=document.createElement('div');el.className='black-key'+(marked.includes(n)?' marked':'');el.style.left=(pos/7*100)+'%';el.onclick=()=>playNote((keyIndex[n]??0)+60,'piano');kb.appendChild(el)});}
@@ -137,16 +137,46 @@
   styleProgressions[6].bpm=96;
   const styleNames={zouk:'Zouk',sega:'Séga',kompa:'Kompa',afrobeat:'Afrobeat',modern:'Musique moderne'};
   function renderStyleLibrary(filter='all'){
-    const grid=$('styleLibraryGrid');if(!grid)return;grid.innerHTML='';
-    styleProgressions.forEach((item,index)=>{if(filter!=='all'&&item.style!==filter)return;
-      const button=document.createElement('button');button.type='button';button.className='style-progression-card';
-      const chordText=item.degrees.map((degree,i)=>{const ch=getChords()[degree];return ch?ch.root+(item.qualities[i]==='m7'?'m7':item.qualities[i]==='maj7'?'maj7':item.qualities[i]==='7'?'7':item.qualities[i]==='9'?'9':''):''}).join(' · ');
-      button.innerHTML=`<span class="style-meta">${styleNames[item.style]} · ${item.bpm} BPM</span><strong>${item.name}</strong><span class="style-chords">${chordText}</span><small>${item.pattern} · ${item.feel}</small><small>${item.description}</small><span class="load-label">Charger dans le studio →</span>`;
-      button.onclick=()=>{const diatonic=getChords();progression=item.degrees.map((degree,i)=>({...diatonic[degree],quality:item.qualities[i],inversion:0}));studioSelectedIndex=0;$('studioBpm').value=item.bpm;$('studioBeats').value='4';$('chordQuality').value='triad';$('chordInversion').value='0';renderProgression();$('copyStatus').textContent=`Progression « ${item.name} » chargée en ${selected} majeur.`;$('progression').scrollIntoView({behavior:'smooth',block:'nearest'});};
-      grid.appendChild(button);
+    const grid=$('styleLibraryGrid');if(!grid)return;
+    grid.replaceChildren();
+    const diatonic=getChords();
+    const visible=styleProgressions.filter(item=>filter==='all'||item.style===filter);
+    visible.forEach(item=>{
+      const card=document.createElement('button');
+      card.type='button';card.className='style-progression-card';
+      card.dataset.progression=item.name;
+      const chordText=item.degrees.map((degree,i)=>{
+        const ch=diatonic[degree];
+        const quality=item.qualities[i]||'triad';
+        const suffix=quality==='m7'?'m7':quality==='maj7'?'maj7':quality==='7'?'7':quality==='9'?'9':quality==='add9'?'add9':quality==='sus2'?'sus2':quality==='sus4'?'sus4':quality==='m7b5'?'m7♭5':'';
+        return ch?ch.root+suffix:'';
+      }).join(' · ');
+      card.innerHTML=`<span class="style-meta">${styleNames[item.style]} · ${item.bpm} BPM</span><strong>${item.name}</strong><span class="style-chords">${chordText}</span><small>${item.pattern} · ${item.feel}</small><small>${item.description}</small><span class="load-label">＋ Charger cette progression</span>`;
+      card.addEventListener('click',()=>{
+        const currentChords=getChords();
+        progression=item.degrees.map((degree,i)=>({...currentChords[degree],quality:item.qualities[i]||'triad',inversion:0}));
+        studioSelectedIndex=0;
+        $('studioBpm').value=String(item.bpm);
+        $('studioBeats').value='4';
+        $('chordQuality').value='triad';
+        $('chordInversion').value='0';
+        renderProgression();
+        $('copyStatus').textContent=`✓ Progression « ${item.name} » chargée en ${selected} majeur (${progression.map(chordLabel).join(' – ')}).`;
+        $('progression').scrollIntoView({behavior:'smooth',block:'nearest'});
+      });
+      grid.appendChild(card);
     });
+    const count=$('styleLibraryCount');
+    if(count)count.textContent=`${visible.length} progression${visible.length>1?'s':''}`;
   }
-  $('styleFilters').querySelectorAll('button').forEach(button=>button.onclick=()=>{$('styleFilters').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===button));renderStyleLibrary(button.dataset.style)});
+  $('styleFilters').addEventListener('click',event=>{
+    const button=event.target.closest('button[data-style]');
+    if(!button)return;
+    $('styleFilters').querySelectorAll('button[data-style]').forEach(b=>{
+      const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+    });
+    renderStyleLibrary(button.dataset.style||'all');
+  });
 
   function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab+'Panel'));if(tab==='chords')renderChords()}
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));$('showChords').onclick=()=>switchTab('chords');$('scaleType').onchange=renderScale;
