@@ -43,16 +43,53 @@
     tuning.forEach(open=>{let found=-1;for(let fret=0;fret<=maxFret;fret++){if(pcs.includes((open+fret)%12)){found=fret;break}}result.push(found)});return result;
   }
   function drawChordDiagram(target,tuning,notes){
-    const pos=chordPosition(tuning,notes,5),strings=tuning.length,frets=5;let html=`<div class="diagram-grid" style="--strings:${strings};--frets:${frets}"><div class="diagram-row diagram-header"><span></span>${Array.from({length:frets},(_,i)=>`<span>${i+1}</span>`).join('')}</div>`;
-    for(let s=0;s<strings;s++){html+=`<div class="diagram-row"><span class="string-label">${noteName(tuning[s]%12)}</span>`;for(let f=1;f<=frets;f++)html+=`<span class="diagram-cell ${pos[s]===f?'chosen':''}">${pos[s]===f?'<i></i>':''}</span>`;html+='</div>'}
-    html+='</div><div class="position-summary">'+pos.map(f=>`<span>${f<0?'×':f===0?'0':f}</span>`).join('')+'</div>';$(target).innerHTML=html;
+    const positions=chordPosition(tuning,notes,5),strings=tuning.length,frets=5;
+    const left=42,right=24,top=34,bottom=18,width=420,height=top+strings*54+bottom;
+    const boardW=width-left-right,cellW=boardW/frets,rowH=54;
+    let svg=`<svg class="instrument-svg chord-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Diagramme d'accord ${strings} cordes">`;
+    for(let f=0;f<=frets;f++){
+      const x=left+f*cellW;
+      svg+=`<line x1="${x}" y1="${top}" x2="${x}" y2="${top+strings*rowH}" class="fret-line"/>`;
+      if(f<frets)svg+=`<text x="${x+cellW/2}" y="20" class="fret-label">${f+1}</text>`;
+    }
+    for(let i=0;i<strings;i++){
+      const y=top+i*rowH+rowH/2;
+      svg+=`<text x="18" y="${y+4}" class="string-label-svg">${noteName(tuning[i]%12)}</text><line x1="${left}" y1="${y}" x2="${left+boardW}" y2="${y}" class="string-line"/>`;
+      const fret=positions[i];
+      if(fret===0)svg+=`<circle cx="${left-18}" cy="${y}" r="10" class="open-dot"/>`;
+      else if(fret>0)svg+=`<circle cx="${left+(fret-.5)*cellW}" cy="${y}" r="13" class="finger-dot"/>`;
+      else svg+=`<text x="${left-18}" y="${y+5}" class="muted-mark">×</text>`;
+    }
+    svg+='</svg>';
+    const summary=`<div class="position-summary">${positions.map(f=>`<span>${f<0?'×':f===0?'0':f}</span>`).join('')}</div>`;
+    $(target).innerHTML=svg+summary;
   }
   function renderInstrumentChord(kind){const idx=Number($(kind+'Chord').value||0),ch=getChords()[idx],notes=chordNotes(ch),label=chordLabel(ch);$(kind+'ChordName').textContent=label;$(kind+'ChordNotes').textContent=notes.join(' · ');
     if(kind==='guitar')drawChordDiagram('guitarDiagram',guitarTuning,notes);
     if(kind==='ukulele')drawChordDiagram('ukuleleDiagram',ukeTuning,notes);
     if(kind==='bass')drawBass(notes);
   }
-  function drawBass(notes){const target=$('bassFretboard'),pcs=notes.map(n=>keyIndex[n]??0),strings=['G','D','A','E'];let html='<div class="bass-board"><div class="bass-head"></div>';for(let fret=0;fret<=12;fret++)html+=`<div class="bass-fret-label">${fret}</div>`;strings.forEach((name,row)=>{const open=bassTuning[3-row];html+=`<div class="bass-string-name">${name}</div>`;for(let fret=0;fret<=12;fret++){const pc=(open+fret)%12,hit=pcs.includes(pc),root=pc===(keyIndex[notes[0]]??0);html+=`<div class="bass-cell">${hit?`<span class="bass-note ${root?'root':''}">${noteName(pc)}</span>`:''}</div>`}});html+='</div>';target.innerHTML=html;}
+  function drawBass(notes){
+    const target=$('bassFretboard'),pcs=notes.map(n=>keyIndex[n]??0),strings=['G','D','A','E'];
+    const left=38,top=30,cellW=52,rowH=58,width=left+13*cellW+12,height=top+4*rowH+12;
+    let svg=`<svg class="instrument-svg bass-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Manche de basse quatre cordes, cases zéro à douze">`;
+    for(let fret=0;fret<=12;fret++){
+      const x=left+fret*cellW;
+      svg+=`<text x="${x+cellW/2}" y="18" class="fret-label">${fret}</text><line x1="${x}" y1="${top}" x2="${x}" y2="${top+4*rowH}" class="fret-line"/>`;
+    }
+    strings.forEach((name,row)=>{
+      const open=bassTuning[3-row],y=top+row*rowH+rowH/2;
+      svg+=`<text x="17" y="${y+4}" class="string-label-svg">${name}</text><line x1="${left}" y1="${y}" x2="${left+13*cellW}" y2="${y}" class="string-line"/>`;
+      for(let fret=0;fret<=12;fret++){
+        const pc=(open+fret)%12;
+        if(pcs.includes(pc)){
+          const root=pc===(keyIndex[notes[0]]??0),x=left+(fret+.5)*cellW;
+          svg+=`<circle cx="${x}" cy="${y}" r="15" class="${root?'finger-dot':'bass-tone-dot'}"/><text x="${x}" y="${y+4}" class="note-label-svg">${noteName(pc)}</text>`;
+        }
+      }
+    });
+    svg+='</svg>';target.innerHTML=svg;
+  }
   function refreshInstrumentViews(){['guitar','ukulele','bass'].forEach(kind=>{instrumentChordOptions(kind+'Chord');renderInstrumentChord(kind)})}
 
   function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab+'Panel'));if(tab==='chords')renderChords()}

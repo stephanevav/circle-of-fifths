@@ -5,3 +5,17 @@
 @media(max-width:600px){.instrument-controls{align-items:stretch}.instrument-controls select{flex:1}.fretboard-card{padding:14px}.fretboard-title{align-items:flex-start;flex-direction:column}.diagram-grid{grid-template-rows:22px repeat(var(--strings),42px)}.diagram-cell.chosen i{width:20px;height:20px}.bass-fretboard{overflow-x:auto}.bass-board{min-width:440px}}
 
 .diagram-grid{display:flex;flex-direction:column;gap:0}.diagram-row{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));height:48px}.diagram-row.diagram-header{height:24px}.diagram-row.diagram-header span{display:grid;place-items:center;color:var(--muted);font-size:10px}.diagram-row .string-label{border:0}.diagram-row .diagram-cell{border-top:1px solid #b99eaa;border-left:1px solid #b99eaa}.diagram-row .diagram-cell:last-child{border-right:1px solid #b99eaa}
+
+/* v1.2 : diagrammes SVG robustes pour Safari iPad */
+.instrument-svg{display:block;width:100%;height:auto;max-width:760px;margin:12px auto 4px;overflow:visible}
+.instrument-svg .fret-line{stroke:#b99eaa;stroke-width:2}
+.instrument-svg .string-line{stroke:#e1cbd6;stroke-width:2.5;opacity:.9}
+.instrument-svg .fret-label{fill:#b9aab4;font-size:12px;text-anchor:middle;font-weight:700}
+.instrument-svg .string-label-svg{fill:#f6f0e9;font-size:13px;text-anchor:middle;font-weight:800}
+.instrument-svg .finger-dot{fill:#ff7138;stroke:#ffe0d1;stroke-width:1.5}
+.instrument-svg .open-dot{fill:none;stroke:#ffb18e;stroke-width:2.5}
+.instrument-svg .muted-mark{fill:#ffb18e;font-size:20px;text-anchor:middle;font-weight:800}
+.instrument-svg .bass-tone-dot{fill:#c08ba6;stroke:#f6f0e9;stroke-width:1}
+.instrument-svg .note-label-svg{fill:#241821;font-size:10px;text-anchor:middle;font-weight:900}
+.bass-fretboard{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bass-svg{min-width:620px}
