@@ -45,6 +45,13 @@
         <div class="studio-field"><label for="chordInversion">Renversement</label><select id="chordInversion"><option value="0">Fondamentale</option><option value="1">1er renversement</option><option value="2">2e renversement</option><option value="3">3e renversement</option></select></div>
       </div>
       <div id="progression" class="progression"><p class="empty">Ta progression apparaîtra ici.</p></div>
+      <section class="studio-visual-card" aria-live="polite">
+        <div class="studio-visual-head"><div><p class="eyebrow">VISUALISATION DE L’ACCORD</p><h3 id="studioPreviewName">Sélectionne un accord</h3><p id="studioPreviewNotes" class="studio-preview-notes">Les notes apparaîtront ici.</p></div><span id="studioPreviewPosition" class="studio-position">—</span></div>
+        <div class="studio-instrument-tabs"><button type="button" class="active" data-preview="piano">Piano</button><button type="button" data-preview="guitar">Guitare</button><button type="button" data-preview="ukulele">Ukulélé</button></div>
+        <div id="studioPianoPreview" class="studio-preview-pane active"><div id="studioKeyboard" class="studio-keyboard"></div><div class="studio-key-labels"><span>Do</span><span>Do♯</span><span>Ré</span><span>Ré♯</span><span>Mi</span><span>Fa</span><span>Fa♯</span><span>Sol</span><span>Sol♯</span><span>La</span><span>La♯</span><span>Si</span></div></div>
+        <div id="studioGuitarPreview" class="studio-preview-pane"><div id="studioGuitarDiagram" class="studio-preview-diagram"></div><p class="diagram-legend">Accordage standard : Mi – La – Ré – Sol – Si – Mi</p></div>
+        <div id="studioUkulelePreview" class="studio-preview-pane"><div id="studioUkuleleDiagram" class="studio-preview-diagram"></div><p class="diagram-legend">Accordage standard : Sol – Do – Mi – La</p></div>
+      </section>
       <div class="builder-actions"><button class="primary" id="playProgression">▶ Écouter la progression</button><div class="sound-select"><label for="builderInstrument">Son</label><select id="builderInstrument"><option value="piano">Piano</option><option value="guitar">Guitare</option></select></div></div>
       <h3 class="suggest-title">Ajouter un accord</h3><div id="builderChords" class="builder-chords"></div>
       <div class="export-row studio-exports"><button class="secondary" id="copyProgression">Copier les accords</button><button class="primary" id="exportMidi">↓ Exporter MIDI</button><span id="copyStatus" aria-live="polite"></span></div>

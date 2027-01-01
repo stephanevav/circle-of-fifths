@@ -45,3 +45,10 @@ Le cercle met maintenant en évidence les accords diatoniques de la tonalité s�
 - Lecture de la progression au tempo choisi.
 - Export d'un fichier MIDI Standard (SMF, format 0, 480 ticks par temps) avec tempo et notes d'accords.
 - Les sections Cercle, Accords, Gammes, Guitare, Ukulélé et Basse sont conservées.
+
+## Version 2.1 — Visualisation du Studio
+- Sélection d'un accord dans la progression pour afficher son détail.
+- Aperçu des notes sur un clavier chromatique d'une octave.
+- Diagrammes de repérage des notes sur guitare et ukulélé.
+- Mesures numérotées et mise en évidence de l'accord sélectionné.
+- Les fonctionnalités précédentes (cercle, gammes, accords, instruments, lecture et export MIDI) sont conservées.
