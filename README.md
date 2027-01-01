@@ -35,3 +35,13 @@ Les sons sont des timbres synthétiques générés par Web Audio, pas des enregi
 
 ## Version 1.4 – Surlignage harmonique
 Le cercle met maintenant en évidence les accords diatoniques de la tonalité sélectionnée : accords majeurs sur l'anneau extérieur, accords mineurs et diminué sur l'anneau intérieur.
+
+
+## Version 2.0 – Studio, renversements et export MIDI
+- Studio de progression : ajout, suppression et réorganisation des accords.
+- Réglage du tempo (40 à 240 BPM) et de la durée de chaque accord.
+- Couleurs harmoniques : triade, maj7, m7, 7, m7♭5, add9, 9, sus2 et sus4.
+- Renversements sélectionnables à l'ajout de chaque accord.
+- Lecture de la progression au tempo choisi.
+- Export d'un fichier MIDI Standard (SMF, format 0, 480 ticks par temps) avec tempo et notes d'accords.
+- Les sections Cercle, Accords, Gammes, Guitare, Ukulélé et Basse sont conservées.

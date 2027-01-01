@@ -31,3 +31,18 @@
 
 /* Circle of fifths: diatonic chord highlighting */
 .wheel-segment.usable-major{stroke:#ffb18e;stroke-width:2.2}.wheel-segment.usable-minor{stroke:#eabf8d;stroke-width:2}.wheel-label.usable-label{fill:#fff4e8;font-weight:900}.wheel-label.minor.usable-label{fill:#ffd0ad;font-weight:900}.wheel-segment.selected.usable-major{fill:#ff7138!important;stroke:#ffe0cc;stroke-width:3}
+
+/* Studio de progression v2.0 */
+.studio-settings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 8px}
+.studio-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.studio-field label{font-size:11px;color:var(--muted);font-weight:700}
+.studio-field input,.studio-field select{width:100%;min-width:0;background:#241a23;color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font:inherit;font-size:13px}
+.studio-chord{padding:10px 12px;gap:12px;min-width:0}
+.studio-chord-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.studio-chord-main strong{font-size:15px}
+.studio-chord-main small{font-size:10px;color:var(--muted);font-weight:500}
+.studio-chord-actions{display:flex;gap:4px;margin-left:auto}
+.studio-chord-actions button{width:28px;height:28px;border-radius:8px;background:#ffffff0b;color:var(--cream);font-weight:800}
+.studio-exports{flex-wrap:wrap}
+.midi-help{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0 0}
+@media(max-width:700px){.studio-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-chord{flex:1 1 100%;justify-content:space-between}.studio-chord-main{flex:1}}

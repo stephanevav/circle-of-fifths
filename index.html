@@ -17,7 +17,7 @@
   </header>
   <main>
     <section class="hero"><div><p class="eyebrow">TON OUTIL DE COMPOSITION</p><h1>Explore les accords.<br><em>Crée ta musique.</em></h1><p class="sub">Choisis une tonalité, découvre son harmonie et construis tes progressions.</p></div><div class="key-pill"><span>TONALITÉ</span><strong id="heroKey">C</strong><small id="heroMode">MAJEURE</small></div></section>
-    <nav class="tabs" aria-label="Sections"><button class="tab active" data-tab="circle">Cercle</button><button class="tab" data-tab="chords">Accords</button><button class="tab" data-tab="scales">Gammes</button><button class="tab" data-tab="builder">Progression</button><button class="tab" data-tab="guitar">Guitare</button><button class="tab" data-tab="ukulele">Ukulélé</button><button class="tab" data-tab="bass">Basse</button></nav>
+    <nav class="tabs" aria-label="Sections"><button class="tab active" data-tab="circle">Cercle</button><button class="tab" data-tab="chords">Accords</button><button class="tab" data-tab="scales">Gammes</button><button class="tab" data-tab="builder">Studio</button><button class="tab" data-tab="guitar">Guitare</button><button class="tab" data-tab="ukulele">Ukulélé</button><button class="tab" data-tab="bass">Basse</button></nav>
     <section id="circlePanel" class="panel active">
       <div class="section-head"><div><p class="eyebrow">NAVIGATION HARMONIQUE</p><h2>Cercle des quintes</h2></div><span class="hint">Touche une tonalité</span></div>
       <div class="wheel-wrap"><svg id="wheel" viewBox="0 0 360 360" role="img" aria-label="Cercle des quintes interactif"></svg></div>
@@ -36,12 +36,19 @@
       <div class="scale-card"><span class="eyebrow">GAMME SÉLECTIONNÉE</span><h3 id="scaleTitle">C majeure</h3><div id="scaleNotes" class="note-chips"></div><p id="scaleFormula" class="formula">T · T · ½T · T · T · T · ½T</p><button class="primary" id="playScale">▶ Écouter la gamme</button></div>
     </section>
     <section id="builderPanel" class="panel">
-      <div class="section-head"><div><p class="eyebrow">COMPOSITION</p><h2>Ma progression</h2></div><button class="text-btn" id="clearProgression">Effacer</button></div>
-      <p class="sub">Ajoute les accords de ta tonalité, puis écoute la suite complète.</p>
+      <div class="section-head"><div><p class="eyebrow">STUDIO DE COMPOSITION</p><h2>Studio de progression</h2></div><button class="text-btn" id="clearProgression">Effacer</button></div>
+      <p class="sub">Compose ta suite d’accords, règle le tempo, choisis les renversements et les couleurs harmoniques, puis exporte un fichier MIDI compatible avec FL Studio.</p>
+      <div class="studio-settings">
+        <div class="studio-field"><label for="studioBpm">Tempo (BPM)</label><input id="studioBpm" type="number" min="40" max="240" value="96"></div>
+        <div class="studio-field"><label for="studioBeats">Durée par accord</label><select id="studioBeats"><option value="4">1 mesure (4 temps)</option><option value="2">2 temps</option><option value="8">2 mesures (8 temps)</option><option value="1">1 temps</option></select></div>
+        <div class="studio-field"><label for="chordQuality">Couleur de l’accord</label><select id="chordQuality"><option value="triad">Triade (base)</option><option value="maj7">Maj7</option><option value="m7">m7</option><option value="7">7 (dominant)</option><option value="m7b5">m7♭5</option><option value="add9">add9</option><option value="9">9</option><option value="sus2">sus2</option><option value="sus4">sus4</option></select></div>
+        <div class="studio-field"><label for="chordInversion">Renversement</label><select id="chordInversion"><option value="0">Fondamentale</option><option value="1">1er renversement</option><option value="2">2e renversement</option><option value="3">3e renversement</option></select></div>
+      </div>
       <div id="progression" class="progression"><p class="empty">Ta progression apparaîtra ici.</p></div>
       <div class="builder-actions"><button class="primary" id="playProgression">▶ Écouter la progression</button><div class="sound-select"><label for="builderInstrument">Son</label><select id="builderInstrument"><option value="piano">Piano</option><option value="guitar">Guitare</option></select></div></div>
       <h3 class="suggest-title">Ajouter un accord</h3><div id="builderChords" class="builder-chords"></div>
-      <div class="export-row"><button class="secondary" id="copyProgression">Copier les accords</button><span id="copyStatus" aria-live="polite"></span></div>
+      <div class="export-row studio-exports"><button class="secondary" id="copyProgression">Copier les accords</button><button class="primary" id="exportMidi">↓ Exporter MIDI</button><span id="copyStatus" aria-live="polite"></span></div>
+      <p class="midi-help">Le fichier .mid pourra être importé dans FL Studio : ouvre-le depuis le navigateur de fichiers ou glisse-le dans la Playlist.</p>
     </section>
     <section id="guitarPanel" class="panel instrument-panel">
       <div class="section-head"><div><p class="eyebrow">VISUALISATION DES POSITIONS</p><h2>Accords guitare</h2></div><span class="hint">Accordage standard E A D G B E</span></div>
